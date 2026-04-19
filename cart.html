@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Urban Spoon | Your Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- USER: Add your favicon below -->
+    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
+    <style>
+        .cart-page-bg { background-color: var(--cream-bg); min-height: 100vh; }
+
+        /* Promo code input */
+        .promo-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .promo-row input {
+            flex: 1;
+            padding: 11px 14px;
+            border: 1.5px solid #e0d9cd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            background: #fdf9f4;
+            outline: none;
+        }
+        .promo-row button {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            padding: 11px 18px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 8px;
+        }
+
+        .continue-shopping {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--red-accent);
+            font-weight: 600;
+            font-size: 0.92rem;
+            margin-bottom: 30px;
+            cursor: pointer;
+            transition: gap 0.2s;
+        }
+        .continue-shopping:hover { gap: 12px; }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            margin-top: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .cart-section h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body class="cart-page-bg">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <!-- USER: Replace 'logo.png' with the path to your actual logo image -->
+            <img src="logo.png" alt="The Urban Spoon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <span class="logo-text" style="display:none;">THE URBAN SPOON</span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="order.html">Menu</a></li>
+            <li><a href="story.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="header-right">
+            <button class="order-btn-desktop" onclick="window.location.href='order.html'">ORDER ONLINE</button>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="nav-cart-count">0</span>
+            </div>
+            <div class="hamburger-menu" id="hamburger-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <div class="page-hero">
+        <div>
+            <h1>YOUR CART</h1>
+            <p>Review your items and proceed to checkout.</p>
+        </div>
+    </div>
+
+    <!-- ===== CART SECTION ===== -->
+    <section class="cart-section">
+
+        <a class="continue-shopping" href="order.html">
+            <i class="fas fa-arrow-left"></i> Continue Shopping
+        </a>
+
+        <!-- Filled cart view — shown when items exist -->
+        <div id="cart-filled">
+            <div class="cart-layout">
+
+                <!-- Cart Items -->
+                <div class="cart-items" id="cart-items-container">
+
+                    <!--
+                        USER NOTE: This cart displays example/static items.
+                        In a real implementation, these would be dynamically rendered
+                        from a cart state (localStorage, backend session, etc.)
+                    -->
+
+                    <!-- Cart Item 1 -->
+                    <div class="cart-item" id="item-1">
+                        <!-- USER: Replace 'chicken.jpeg' with your image path -->
+                        <img src="chicken.jpeg" alt="Butter Chicken">
+                        <div class="cart-item-info">
+                            <h4>Butter Chicken</h4>
+                            <p>Rich and creamy tomato & butter sauce</p>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="changeQty('item-1', -1)">−</button>
+                            <span id="qty-item-1">1</span>
+                            <button class="qty-btn" onclick="changeQty('item-1', 1)">+</button>
+                        </div>
+                        <span class="cart-item-price" id="price-item-1">$12.00</span>
+                        <button class="remove-btn" onclick="removeItem('item-1')" title="Remove item">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart Item 2 -->
+                    <div class="cart-item" id="item-2">
+                        <!-- USER: Replace 'paneer.jpeg' with your image path -->
+                        <img src="paneer.jpeg" alt="Paneer Tikka">
+                        <div class="cart-item-info">
+                            <h4>Paneer Tikka</h4>
+                            <p>Spiced paneer grilled to smoky perfection</p>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="changeQty('item-2', -1)">−</button>
+                            <span id="qty-item-2">1</span>
+                            <button class="qty-btn" onclick="changeQty('item-2', 1)">+</button>
+                        </div>
+                        <span class="cart-item-price" id="price-item-2">$9.00</span>
+                        <button class="remove-btn" onclick="removeItem('item-2')" title="Remove item">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart Item 3 -->
+                    <div class="cart-item" id="item-3">
+                        <!-- USER: Replace 'lassi.jpeg' with your image path -->
+                        <img src="lassi.jpeg" alt="Mango Lassi">
+                        <div class="cart-item-info">
+                            <h4>Mango Lassi</h4>
+                            <p>Traditional Indian mango yogurt drink</p>
+                        </div>
+                        <div class="cart-item-qty">
+                            <button class="qty-btn" onclick="changeQty('item-3', -1)">−</button>
+                            <span id="qty-item-3">1</span>
+                            <button class="qty-btn" onclick="changeQty('item-3', 1)">+</button>
+                        </div>
+                        <span class="cart-item-price" id="price-item-3">$5.00</span>
+                        <button class="remove-btn" onclick="removeItem('item-3')" title="Remove item">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Order Summary -->
+                <div class="cart-summary">
+                    <h3>Order Summary</h3>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <span id="subtotal">$26.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee</span>
+                        <!-- USER: Update delivery fee logic as needed -->
+                        <span>$2.50</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Taxes (5%)</span>
+                        <span id="tax">$1.30</span>
+                    </div>
+
+                    <!-- Promo Code -->
+                    <!-- USER: Implement promo code validation logic on the backend -->
+                    <div class="promo-row">
+                        <input type="text" placeholder="Promo code" id="promo-input">
+                        <button onclick="applyPromo()">Apply</button>
+                    </div>
+
+                    <div class="summary-row total">
+                        <span>Total</span>
+                        <span id="grand-total">$29.80</span>
+                    </div>
+
+                    <button class="checkout-btn-main" onclick="proceedCheckout()">
+                        <i class="fas fa-lock" style="margin-right:8px;"></i> Proceed to Checkout
+                    </button>
+
+                    <div class="secure-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        Secure & encrypted payment
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Empty cart view — shown when no items -->
+        <div id="cart-empty" class="empty-cart" style="display:none;">
+            <i class="fas fa-shopping-cart"></i>
+            <h3>Your cart is empty</h3>
+            <p>Looks like you haven't added anything yet.</p>
+            <br>
+            <a href="order.html">Browse our Menu →</a>
+        </div>
+
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>THE URBAN SPOON</h2>
+            <p>Bringing you the perfect blend of traditional spices and modern culinary techniques.</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Menu</a>
+            <a href="book.html">Book a Table</a>
+            <a href="story.html">Our Story</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <hr>
+        <!-- USER: Update year/name if needed -->
+        <p class="copyright">&copy; 2026 The Urban Spoon. Built with ❤️ by Karan.</p>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+        hamburgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // Item prices (base unit price)
+        const itemPrices = {
+            'item-1': 12.00,
+            'item-2': 9.00,
+            'item-3': 5.00
+        };
+
+        const itemQtys = {
+            'item-1': 1,
+            'item-2': 1,
+            'item-3': 1
+        };
+
+        const DELIVERY_FEE = 2.50;
+        const TAX_RATE = 0.05;
+
+        function recalculate() {
+            let subtotal = 0;
+            Object.keys(itemQtys).forEach(id => {
+                if (document.getElementById(id)) {
+                    subtotal += itemPrices[id] * itemQtys[id];
+                }
+            });
+            const tax = subtotal * TAX_RATE;
+            const total = subtotal + DELIVERY_FEE + tax;
+            document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(2);
+            document.getElementById('tax').textContent = '$' + tax.toFixed(2);
+            document.getElementById('grand-total').textContent = '$' + total.toFixed(2);
+        }
+
+        function changeQty(id, delta) {
+            itemQtys[id] = Math.max(1, (itemQtys[id] || 1) + delta);
+            document.getElementById('qty-' + id).textContent = itemQtys[id];
+            document.getElementById('price-' + id).textContent = '$' + (itemPrices[id] * itemQtys[id]).toFixed(2);
+            recalculate();
+        }
+
+        function removeItem(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.style.transition = 'opacity 0.3s, transform 0.3s';
+                el.style.opacity = '0';
+                el.style.transform = 'translateX(30px)';
+                setTimeout(() => {
+                    el.remove();
+                    delete itemQtys[id];
+                    recalculate();
+                    checkEmpty();
+                }, 300);
+            }
+        }
+
+        function checkEmpty() {
+            const container = document.getElementById('cart-items-container');
+            if (!container || container.querySelectorAll('.cart-item').length === 0) {
+                document.getElementById('cart-filled').style.display = 'none';
+                document.getElementById('cart-empty').style.display = 'block';
+            }
+        }
+
+        function applyPromo() {
+            // USER: Replace this with your actual promo code logic / backend call
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            alert(code ? 'Promo code "' + code + '" — backend validation not yet connected.' : 'Please enter a promo code.');
+        }
+
+        function proceedCheckout() {
+            // USER: Replace this with your actual payment gateway / checkout flow
+            alert('Checkout flow not yet connected. Integrate your payment gateway here.');
+        }
+
+        recalculate();
+    </script>
+</body>
+</html>

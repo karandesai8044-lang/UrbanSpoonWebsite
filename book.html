@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Urban Spoon | Book a Table</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- USER: Add your favicon below -->
+    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
+    <style>
+        .book-page-bg { background-color: var(--cream-bg); min-height: 100vh; }
+
+        .confirmation-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11,19,28,0.75);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+        .confirmation-overlay.show { display: flex; }
+        .confirmation-box {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 55px 45px;
+            text-align: center;
+            max-width: 460px;
+            width: 90%;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            from { transform: scale(0.7); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .confirmation-box .tick {
+            width: 70px; height: 70px;
+            background-color: #e8f5e9;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: #388e3c;
+        }
+        .confirmation-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--dark-navy);
+            margin-bottom: 12px;
+        }
+        .confirmation-box p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+        .confirmation-box button {
+            background-color: var(--dark-navy);
+            color: var(--white);
+            padding: 13px 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-radius: 8px;
+        }
+        .form-note {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 14px;
+        }
+    </style>
+</head>
+<body class="book-page-bg">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <!-- USER: Replace 'logo.png' with the path to your actual logo image -->
+            <img src="logo.png" alt="The Urban Spoon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <span class="logo-text" style="display:none;">THE URBAN SPOON</span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="order.html">Menu</a></li>
+            <li><a href="story.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="header-right">
+            <button class="order-btn-desktop" onclick="window.location.href='order.html'">ORDER ONLINE</button>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span>0</span>
+            </div>
+            <div class="hamburger-menu" id="hamburger-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <!-- USER: Replace 'hero_bg.jpg' in style.css with your hero background image path -->
+    <div class="page-hero">
+        <div>
+            <h1>BOOK A TABLE</h1>
+            <p>Reserve your perfect dining experience with us.</p>
+        </div>
+    </div>
+
+    <!-- ===== BOOKING SECTION ===== -->
+    <section class="book-section">
+        <h2>Make a Reservation</h2>
+        <p class="subtitle">We look forward to welcoming you. Fill in the details below and we'll confirm your table.</p>
+
+        <!-- Info Strip -->
+        <div class="booking-info-strip">
+            <div class="info-item">
+                <i class="fas fa-clock"></i>
+                <h4>Opening Hours</h4>
+                <!-- USER: Update hours if different -->
+                <p>Mon–Fri: 11AM–11PM</p>
+                <p>Sat–Sun: 10AM–12AM</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <h4>Location</h4>
+                <!-- USER: Update address below -->
+                <p>123 Gourmet Street</p>
+                <p>Ahmedabad, Gujarat</p>
+            </div>
+            <div class="info-item">
+                <i class="fas fa-phone-alt"></i>
+                <h4>Call Us</h4>
+                <!-- USER: Replace with your restaurant phone number -->
+                <p>+91 98765 43210</p>
+            </div>
+        </div>
+
+        <!-- Booking Form -->
+        <div class="booking-form">
+            <!-- USER NOTE: This form currently shows a confirmation UI on submit.
+                 To make it functional, connect the form submission to your backend
+                 (e.g., via fetch() to a PHP/Node.js endpoint, or a service like Formspree/EmailJS).
+                 Replace the onsubmit handler below with your form submission logic. -->
+
+            <form id="booking-form" onsubmit="handleBooking(event)" novalidate>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="first-name">First Name *</label>
+                        <input type="text" id="first-name" name="first_name" placeholder="e.g. Vikram" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="last-name">Last Name *</label>
+                        <input type="text" id="last-name" name="last_name" placeholder="e.g. Singh" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <!-- USER: This email will receive the confirmation (connect to backend) -->
+                        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <!-- USER: Replace with your country's phone format if needed -->
+                        <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Date *</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time *</label>
+                        <select id="time" name="time" required>
+                            <option value="" disabled selected>Select a time slot</option>
+                            <!-- USER: Update time slots to match your actual service hours -->
+                            <option value="11:00">11:00 AM</option>
+                            <option value="11:30">11:30 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="13:30">1:30 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="19:00">7:00 PM</option>
+                            <option value="19:30">7:30 PM</option>
+                            <option value="20:00">8:00 PM</option>
+                            <option value="20:30">8:30 PM</option>
+                            <option value="21:00">9:00 PM</option>
+                            <option value="21:30">9:30 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="guests">Number of Guests *</label>
+                    <select id="guests" name="guests" required>
+                        <option value="" disabled selected>Select guests</option>
+                        <option value="1">1 Person</option>
+                        <option value="2">2 People</option>
+                        <option value="3">3 People</option>
+                        <option value="4">4 People</option>
+                        <option value="5">5 People</option>
+                        <option value="6">6 People</option>
+                        <option value="7+">7+ People (large group)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="occasion">Special Occasion (optional)</label>
+                    <select id="occasion" name="occasion">
+                        <option value="" selected>None</option>
+                        <option value="birthday">Birthday 🎂</option>
+                        <option value="anniversary">Anniversary 💍</option>
+                        <option value="business">Business Dinner</option>
+                        <option value="date">Date Night</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="requests">Special Requests (optional)</label>
+                    <textarea id="requests" name="requests" placeholder="Dietary requirements, seating preferences, allergies, etc."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Confirm Reservation
+                </button>
+
+                <p class="form-note">
+                    <!-- USER: Update contact info below -->
+                    We'll send a confirmation to your email. For urgent inquiries, call us at <strong>+91 98765 43210</strong>.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>THE URBAN SPOON</h2>
+            <p>Bringing you the perfect blend of traditional spices and modern culinary techniques.</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Menu</a>
+            <a href="book.html">Book a Table</a>
+            <a href="story.html">Our Story</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <hr>
+        <!-- USER: Update year/name if needed -->
+        <p class="copyright">&copy; 2026 The Urban Spoon. Built with ❤️ by Karan.</p>
+    </footer>
+
+    <!-- Confirmation Overlay -->
+    <div class="confirmation-overlay" id="confirmation-overlay">
+        <div class="confirmation-box">
+            <div class="tick"><i class="fas fa-check"></i></div>
+            <h3>Table Reserved!</h3>
+            <p>
+                Thank you, <strong id="confirm-name">Guest</strong>!<br>
+                Your table has been reserved for <strong id="confirm-details"></strong>.<br><br>
+                A confirmation will be sent to your email shortly.
+            </p>
+            <button onclick="closeConfirmation()">Back to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Hamburger menu
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+        hamburgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // Set minimum date to today
+        const dateInput = document.getElementById('date');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        function handleBooking(e) {
+            e.preventDefault();
+            const form = document.getElementById('booking-form');
+
+            // Basic validation
+            const required = form.querySelectorAll('[required]');
+            let valid = true;
+            required.forEach(field => {
+                if (!field.value.trim()) {
+                    field.style.borderColor = '#be393c';
+                    valid = false;
+                } else {
+                    field.style.borderColor = '#e0d9cd';
+                }
+            });
+            if (!valid) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Show confirmation overlay
+            const firstName = document.getElementById('first-name').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+
+            document.getElementById('confirm-name').textContent = firstName;
+            document.getElementById('confirm-details').textContent =
+                guests + ' guest(s) on ' + date + ' at ' + time;
+
+            document.getElementById('confirmation-overlay').classList.add('show');
+
+            // USER: Replace the above with your actual form submission:
+            // fetch('/api/reservations', { method: 'POST', body: new FormData(form) })
+            //   .then(res => res.json())
+            //   .then(data => { /* show confirmation */ });
+        }
+
+        function closeConfirmation() {
+            document.getElementById('confirmation-overlay').classList.remove('show');
+            document.getElementById('booking-form').reset();
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Urban Spoon | Order Online</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- USER: Add your favicon below -->
+    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
+    <style>
+        /* Order page specific styles */
+        .order-wrapper {
+            background-color: var(--cream-bg);
+            min-height: 100vh;
+        }
+        .order-section {
+            padding: 70px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .order-section > h2 {
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+            color: var(--text-mid);
+        }
+        .order-section > p.order-sub {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 45px;
+        }
+        .order-filter {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 2px solid var(--dark-navy);
+            color: var(--dark-navy);
+            padding: 9px 24px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            border-radius: 5px;
+        }
+        .filter-btn:hover { opacity: 1; transform: none; background-color: rgba(11,19,28,0.06); }
+        .filter-btn.active { background-color: var(--dark-navy); color: var(--white); }
+        .order-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 28px;
+        }
+        .menu-card .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .badge.veg { background-color: #e8f5e9; color: #388e3c; }
+        .badge.non-veg { background-color: #fbe9e7; color: #c62828; }
+        .badge.drink { background-color: #e3f2fd; color: #1565c0; }
+
+        /* Cart drawer overlay */
+        .cart-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background-color: var(--dark-navy);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            z-index: 9999;
+            opacity: 0;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .cart-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+        .cart-toast a {
+            color: var(--gold);
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 1024px) { .order-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) { .order-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body class="order-wrapper">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <!-- USER: Replace 'logo.png' with the path to your actual logo image -->
+            <img src="logo.png" alt="The Urban Spoon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <span class="logo-text" style="display:none;">THE URBAN SPOON</span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="order.html" class="active">Menu</a></li>
+            <li><a href="story.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="header-right">
+            <button class="order-btn-desktop" onclick="window.location.href='order.html'">ORDER ONLINE</button>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count">0</span>
+            </div>
+            <div class="hamburger-menu" id="hamburger-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <!-- USER: Replace 'hero_bg.jpg' with your hero background image path -->
+    <div class="page-hero">
+        <div>
+            <h1>ORDER ONLINE</h1>
+            <p>Fresh ingredients. Bold flavors. Delivered to you.</p>
+        </div>
+    </div>
+
+    <!-- ===== ORDER SECTION ===== -->
+    <section class="order-section">
+        <h2>FULL MENU</h2>
+        <p class="order-sub">Select your favorites and we'll take care of the rest.</p>
+
+        <!-- Filter Buttons -->
+        <div class="order-filter">
+            <button class="filter-btn active" data-filter="all">All Items</button>
+            <button class="filter-btn" data-filter="non-veg">Non-Veg</button>
+            <button class="filter-btn" data-filter="veg">Vegetarian</button>
+            <button class="filter-btn" data-filter="drink">Drinks</button>
+        </div>
+
+        <!-- Menu Grid -->
+        <div class="order-grid" id="order-grid">
+
+            <!-- Item 1 -->
+            <div class="menu-card" data-category="non-veg">
+                <!-- USER: Replace 'steak.jpeg' with your image path -->
+                <img src="steak.jpeg" alt="Signature Steak" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge non-veg">Non-Veg</span>
+                    <div class="card-header">
+                        <h3>Signature Steak</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Perfectly seared premium cut steak with house-made peppercorn sauce and seasonal sides.</p>
+                    <div class="card-footer">
+                        <span class="price">$7.00</span>
+                        <button class="add-cart-btn" data-name="Signature Steak" data-price="7.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="menu-card" data-category="non-veg">
+                <!-- USER: Replace 'salmon.jpeg' with your image path -->
+                <img src="salmon.jpeg" alt="Zesty Salmon" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge non-veg">Non-Veg</span>
+                    <div class="card-header">
+                        <h3>Zesty Salmon</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Pan-seared Atlantic salmon with citrus glaze, capers, and fresh herb garnish.</p>
+                    <div class="card-footer">
+                        <span class="price">$7.00</span>
+                        <button class="add-cart-btn" data-name="Zesty Salmon" data-price="7.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="menu-card" data-category="veg">
+                <!-- USER: Replace 'penne.jpeg' with your image path -->
+                <img src="penne.jpeg" alt="Creamy Penne" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge veg">Veg</span>
+                    <div class="card-header">
+                        <h3>Creamy Penne</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Al dente penne in a rich roasted garlic cream sauce with sun-dried tomatoes.</p>
+                    <div class="card-footer">
+                        <span class="price">$8.00</span>
+                        <button class="add-cart-btn" data-name="Creamy Penne" data-price="8.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="menu-card" data-category="non-veg">
+                <!-- USER: Replace 'chicken.jpeg' with your image path -->
+                <img src="chicken.jpeg" alt="Butter Chicken" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge non-veg">Non-Veg</span>
+                    <div class="card-header">
+                        <h3>Butter Chicken</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Rich and creamy chicken simmered in a classic tomato and butter sauce.</p>
+                    <div class="card-footer">
+                        <span class="price">$12.00</span>
+                        <button class="add-cart-btn" data-name="Butter Chicken" data-price="12.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 5 -->
+            <div class="menu-card" data-category="veg">
+                <!-- USER: Replace 'paneer.jpeg' with your image path -->
+                <img src="paneer.jpeg" alt="Paneer Tikka" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge veg">Veg</span>
+                    <div class="card-header">
+                        <h3>Paneer Tikka</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Spiced paneer cubes and vegetables grilled to smoky perfection in the tandoor.</p>
+                    <div class="card-footer">
+                        <span class="price">$9.00</span>
+                        <button class="add-cart-btn" data-name="Paneer Tikka" data-price="9.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 6 -->
+            <div class="menu-card" data-category="non-veg">
+                <!-- USER: Replace 'lamb.jpeg' with your image path -->
+                <img src="lamb.jpeg" alt="Lamb Rogan Josh" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge non-veg">Non-Veg</span>
+                    <div class="card-header">
+                        <h3>Lamb Rogan Josh</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>An aromatic Kashmiri lamb dish slow-cooked in authentic spiced gravy.</p>
+                    <div class="card-footer">
+                        <span class="price">$14.00</span>
+                        <button class="add-cart-btn" data-name="Lamb Rogan Josh" data-price="14.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 7 -->
+            <div class="menu-card" data-category="veg">
+                <!-- USER: Replace 'biryani.jpeg' with your image path -->
+                <img src="biryani.jpeg" alt="Vegetable Biryani" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge veg">Veg</span>
+                    <div class="card-header">
+                        <h3>Vegetable Biryani</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Flavorful basmati rice slow-cooked with aromatic spices and seasonal vegetables.</p>
+                    <div class="card-footer">
+                        <span class="price">$11.00</span>
+                        <button class="add-cart-btn" data-name="Vegetable Biryani" data-price="11.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 8 -->
+            <div class="menu-card" data-category="drink">
+                <!-- USER: Replace 'lassi.jpeg' with your image path -->
+                <img src="lassi.jpeg" alt="Mango Lassi" class="menu-card-image">
+                <div class="card-body">
+                    <span class="badge drink">Drink</span>
+                    <div class="card-header">
+                        <h3>Mango Lassi</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Refreshing traditional Indian mango yogurt drink, chilled and served with a pinch of cardamom.</p>
+                    <div class="card-footer">
+                        <span class="price">$5.00</span>
+                        <button class="add-cart-btn" data-name="Mango Lassi" data-price="5.00">Add</button>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- end order-grid -->
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>THE URBAN SPOON</h2>
+            <p>Bringing you the perfect blend of traditional spices and modern culinary techniques.</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Menu</a>
+            <a href="book.html">Book a Table</a>
+            <a href="story.html">Our Story</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <hr>
+        <!-- USER: Update year/name if needed -->
+        <p class="copyright">&copy; 2026 The Urban Spoon. Built with ❤️ by Karan.</p>
+    </footer>
+
+    <!-- Mobile Checkout Button -->
+    <button class="mobile-checkout-btn" onclick="window.location.href='cart.html'">
+        <div class="checkout-content">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="item-count" id="mobile-cart-count">0 items</span>
+            <span class="checkout-text">CHECKOUT NOW</span>
+        </div>
+    </button>
+
+    <!-- Toast notification -->
+    <div class="cart-toast" id="cart-toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-msg">Item added to cart!</span>
+        <a href="cart.html">View Cart</a>
+    </div>
+
+    <script>
+        // Hamburger menu
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+        hamburgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+
+        // Heart toggle
+        document.querySelectorAll('.heart-icon').forEach(icon => {
+            icon.addEventListener('click', () => {
+                icon.classList.toggle('fas');
+                icon.classList.toggle('far');
+            });
+        });
+
+        // Filter logic
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.getAttribute('data-filter');
+                document.querySelectorAll('#order-grid .menu-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Simple cart count using sessionStorage
+        let cartCount = parseInt(sessionStorage.getItem('cartCount') || '0');
+        updateCartDisplay();
+
+        document.querySelectorAll('.add-cart-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                cartCount++;
+                sessionStorage.setItem('cartCount', cartCount);
+                updateCartDisplay();
+                const name = btn.getAttribute('data-name');
+                showToast(name + ' added to cart!');
+            });
+        });
+
+        function updateCartDisplay() {
+            document.getElementById('cart-count').textContent = cartCount;
+            document.getElementById('mobile-cart-count').textContent = cartCount + ' items';
+            if (cartCount > 0) {
+                document.querySelector('.mobile-checkout-btn').style.display = 'block';
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('cart-toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+    </script>
+</body>
+</html>

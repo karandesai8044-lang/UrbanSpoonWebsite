@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Urban Spoon | Our Story</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- USER: Add your favicon below -->
+    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
+    <style>
+        .story-page-bg { background-color: var(--cream-bg); min-height: 100vh; }
+
+        /* Timeline */
+        .story-timeline {
+            max-width: 800px;
+            margin: 0 auto 90px;
+            padding: 0 5%;
+            text-align: center;
+        }
+        .story-timeline h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--dark-navy);
+            margin-bottom: 14px;
+        }
+        .story-timeline .section-sub {
+            color: var(--text-muted);
+            margin-bottom: 55px;
+        }
+        .timeline {
+            position: relative;
+            padding: 0 0 20px;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--gold-btn), var(--red-accent));
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 48px;
+            position: relative;
+        }
+        .timeline-item:nth-child(odd) { flex-direction: row-reverse; }
+
+        .timeline-content {
+            width: calc(50% - 40px);
+            background: var(--white);
+            border-radius: 14px;
+            padding: 28px 30px;
+            box-shadow: var(--shadow-card);
+            text-align: left;
+            transition: 0.3s;
+        }
+        .timeline-content:hover { transform: translateY(-4px); }
+        .timeline-item:nth-child(odd) .timeline-content { text-align: right; }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 18px; height: 18px;
+            background: var(--red-accent);
+            border-radius: 50%;
+            border: 3px solid var(--cream-bg);
+            top: 22px;
+            z-index: 1;
+        }
+
+        .timeline-year {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--red-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        .timeline-content h4 {
+            font-size: 1.1rem;
+            color: var(--dark-navy);
+            margin-bottom: 8px;
+        }
+        .timeline-content p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        /* CTA */
+        .story-cta {
+            background-color: var(--white);
+            padding: 80px 5%;
+            text-align: center;
+        }
+        .story-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--dark-navy);
+            margin-bottom: 18px;
+        }
+        .story-cta p {
+            color: var(--text-muted);
+            max-width: 550px;
+            margin: 0 auto 35px;
+            line-height: 1.8;
+        }
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .cta-btn-primary {
+            background-color: var(--red-accent);
+            color: var(--white);
+            padding: 15px 36px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .cta-btn-secondary {
+            background: transparent;
+            color: var(--dark-navy);
+            padding: 15px 36px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: 8px;
+            text-transform: uppercase;
+            border: 2px solid var(--dark-navy);
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item, .timeline-item:nth-child(odd) { flex-direction: column; padding-left: 55px; }
+            .timeline-content, .timeline-item:nth-child(odd) .timeline-content {
+                width: 100%; text-align: left;
+            }
+            .timeline-dot { left: 20px; }
+        }
+    </style>
+</head>
+<body class="story-page-bg">
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <!-- USER: Replace 'logo.png' with the path to your actual logo image -->
+            <img src="logo.png" alt="The Urban Spoon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <span class="logo-text" style="display:none;">THE URBAN SPOON</span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="order.html">Menu</a></li>
+            <li><a href="story.html" class="active">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="header-right">
+            <button class="order-btn-desktop" onclick="window.location.href='order.html'">ORDER ONLINE</button>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <span>0</span>
+            </div>
+            <div class="hamburger-menu" id="hamburger-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <!-- USER: Replace 'hero_bg.jpg' in style.css with your hero background image path -->
+    <div class="page-hero">
+        <div>
+            <h1>OUR STORY</h1>
+            <p>A journey from tradition to the modern table.</p>
+        </div>
+    </div>
+
+    <!-- ===== STORY INTRO ===== -->
+    <section class="story-section">
+        <div class="story-intro">
+            <div class="story-intro-image">
+                <!-- USER: Replace 'chef.jpeg' with a fitting story/restaurant interior image -->
+                <img src="chef.jpeg" alt="The Urban Spoon Story">
+            </div>
+            <div class="story-intro-text">
+                <span class="tag">Est. 2004</span>
+                <h2>Where Tradition Meets the Modern Table</h2>
+                <!-- USER: Edit the restaurant story/bio paragraphs below to reflect your actual history -->
+                <p>The Urban Spoon was born from a single belief — that food is the most powerful bridge between cultures. Founded in 2004 in Ahmedabad, our kitchen began as a small family affair, with recipes passed down through generations and a dream to share them with the world.</p>
+                <p>Over two decades, we have evolved our craft without losing our soul. Every dish on our menu carries the warmth of authentic Indian tradition, refined with modern culinary technique and exquisite plating that celebrates the beauty of the ingredients.</p>
+                <p>Today, The Urban Spoon stands as a destination for those who believe a great meal is more than food — it is memory, culture, and connection.</p>
+            </div>
+        </div>
+
+        <!-- ===== VALUES ===== -->
+        <div class="story-values">
+            <h2>What We Stand For</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Fresh Ingredients</h3>
+                    <!-- USER: Edit values description below -->
+                    <p>We source the finest seasonal produce and spices daily, partnering with local farmers who share our commitment to quality and sustainability.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-fire-alt"></i>
+                    <h3>Authentic Recipes</h3>
+                    <!-- USER: Edit values description below -->
+                    <p>Our recipes honor centuries of culinary tradition. We never cut corners — every sauce is slow-cooked, every spice blend hand-ground in-house.</p>
+                </div>
+                <div class="value-card">
+                    <i class="fas fa-heart"></i>
+                    <h3>Guest First Always</h3>
+                    <!-- USER: Edit values description below -->
+                    <p>Every guest who walks through our doors is family. We measure our success by the smiles we send home and the memories we help create.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== TIMELINE ===== -->
+        <div class="story-timeline">
+            <h2>Our Journey</h2>
+            <p class="section-sub">From a humble kitchen to a beloved dining destination.</p>
+
+            <div class="timeline">
+
+                <!-- USER: Edit timeline years and descriptions to match your actual restaurant history -->
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2004</div>
+                        <h4>The First Kitchen</h4>
+                        <p>The Urban Spoon opens its doors in a modest 12-table space in Old Ahmedabad, serving three family recipes.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2009</div>
+                        <h4>First Expansion</h4>
+                        <p>Following overwhelming demand, we moved to a larger space and introduced our now-iconic fusion menu.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015</div>
+                        <h4>Award for Culinary Excellence</h4>
+                        <!-- USER: Replace with your actual award/milestone -->
+                        <p>Recognized by Gujarat Tourism Board as one of the top dining experiences in the region for our authentic flavors.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2020</div>
+                        <h4>Going Digital</h4>
+                        <p>Launched online ordering and delivery, bringing The Urban Spoon experience to homes across the city during challenging times.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">Today</div>
+                        <h4>A Living Legacy</h4>
+                        <p>Two decades in, we serve over 500 guests a week, still guided by the same passion for food and hospitality that started it all.</p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== TEAM SECTION ===== -->
+        <div class="team-section">
+            <h2>The People Behind the Plate</h2>
+            <p class="section-sub">Dedicated, passionate, and driven by flavor.</p>
+            <div class="team-grid">
+
+                <div class="team-card">
+                    <!-- USER: Replace 'chef.jpeg' with the Head Chef's actual photo -->
+                    <img src="chef.jpeg" alt="Chef Vikram Singh">
+                    <!-- USER: Update chef name and role below -->
+                    <h3>Chef Vikram Singh</h3>
+                    <p>Head Chef & Founder</p>
+                </div>
+
+                <div class="team-card">
+                    <!-- USER: Replace placeholder with the Sous Chef's photo. Example: 'sous_chef.jpeg' -->
+                    <img src="chef.jpeg" alt="Sous Chef Ananya Mehta" style="filter: brightness(0.88) hue-rotate(15deg);">
+                    <!-- USER: Update sous chef name and role below -->
+                    <h3>Chef Ananya Mehta</h3>
+                    <p>Sous Chef</p>
+                </div>
+
+                <div class="team-card">
+                    <!-- USER: Replace placeholder with the Pastry Chef's photo. Example: 'pastry_chef.jpeg' -->
+                    <img src="chef.jpeg" alt="Pastry Chef Rohan Joshi" style="filter: brightness(0.82) sepia(0.2);">
+                    <!-- USER: Update pastry chef name and role below -->
+                    <h3>Chef Rohan Joshi</h3>
+                    <p>Pastry & Desserts</p>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <div class="story-cta">
+        <h2>Come Experience It Yourself</h2>
+        <p>The best way to understand our story is to sit down, order your favorite dish, and let the flavors do the talking.</p>
+        <div class="cta-buttons">
+            <button class="cta-btn-primary" onclick="window.location.href='book.html'">
+                <i class="fas fa-calendar-alt" style="margin-right:8px;"></i> Book a Table
+            </button>
+            <button class="cta-btn-secondary" onclick="window.location.href='order.html'">
+                Explore Menu
+            </button>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>THE URBAN SPOON</h2>
+            <p>Bringing you the perfect blend of traditional spices and modern culinary techniques.</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Menu</a>
+            <a href="book.html">Book a Table</a>
+            <a href="story.html">Our Story</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <hr>
+        <!-- USER: Update year/name if needed -->
+        <p class="copyright">&copy; 2026 The Urban Spoon. Built with ❤️ by Karan.</p>
+    </footer>
+
+    <script>
+        // Hamburger menu
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+        hamburgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => navLinks.classList.remove('open'));
+        });
+    </script>
+</body>
+</html>

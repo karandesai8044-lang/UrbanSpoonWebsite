@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Urban Spoon | Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <!-- USER: Add your favicon below -->
+    <!-- <link rel="icon" type="image/png" href="favicon.png"> -->
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <div class="logo">
+            <!-- USER: Replace 'logo.png' with the path to your actual logo image -->
+            <img src="logo.png" alt="The Urban Spoon" onerror="this.style.display='none'; this.nextElementSibling.style.display='block'">
+            <span class="logo-text" style="display:none;">THE URBAN SPOON</span>
+        </div>
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="order.html">Menu</a></li>
+            <li><a href="story.html">About</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="header-right">
+            <button class="order-btn-desktop" onclick="window.location.href='order.html'">ORDER ONLINE</button>
+            <div class="cart-icon" onclick="window.location.href='cart.html'">
+                <i class="fas fa-shopping-cart"></i>
+                <!-- USER: Update this number dynamically with JavaScript when cart logic is added -->
+                <span>0</span>
+            </div>
+            <div class="hamburger-menu" id="hamburger-btn"><i class="fas fa-bars"></i></div>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <!-- USER: Replace 'hero_bg.jpg' in style.css (.hero selector) with your actual hero background image path -->
+    <header class="hero" id="home">
+        <div class="hero-content">
+            <h1>Savor the Fusion of<br>Tradition and Modern Taste</h1>
+            <p>Experience authentic flavors with exquisite plating.</p>
+            <button class="book-btn" onclick="window.location.href='book.html'">Book a Table</button>
+        </div>
+    </header>
+
+    <!-- ===== SPECIALS / MENU PREVIEW ===== -->
+    <section class="specials" id="menu">
+        <h2>OUR SPECIALS</h2>
+        <div class="specials-grid">
+
+            <!-- Card 1 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'steak.jpeg' with your image path -->
+                <img src="steak.jpeg" alt="Signature Steak" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Signature Steak</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Perfectly seared premium cut steak with house-made peppercorn sauce and seasonal sides.</p>
+                    <div class="card-footer">
+                        <span class="price">$7.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'salmon.jpeg' with your image path -->
+                <img src="salmon.jpeg" alt="Zesty Salmon" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Zesty Salmon</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Pan-seared Atlantic salmon with citrus glaze, capers, and fresh herb garnish.</p>
+                    <div class="card-footer">
+                        <span class="price">$7.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'penne.jpeg' with your image path -->
+                <img src="penne.jpeg" alt="Creamy Penne" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Creamy Penne</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Al dente penne in a rich roasted garlic cream sauce with sun-dried tomatoes.</p>
+                    <div class="card-footer">
+                        <span class="price">$8.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'chicken.jpeg' with your image path -->
+                <img src="chicken.jpeg" alt="Butter Chicken" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Butter Chicken</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Rich and creamy chicken simmered in a classic tomato and butter sauce.</p>
+                    <div class="card-footer">
+                        <span class="price">$12.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'paneer.jpeg' with your image path -->
+                <img src="paneer.jpeg" alt="Paneer Tikka" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Paneer Tikka</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Spiced paneer cubes and vegetables grilled to smoky perfection in the tandoor.</p>
+                    <div class="card-footer">
+                        <span class="price">$9.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'lamb.jpeg' with your image path -->
+                <img src="lamb.jpeg" alt="Lamb Rogan Josh" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Lamb Rogan Josh</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>An aromatic Kashmiri lamb dish slow-cooked in an authentic spiced gravy.</p>
+                    <div class="card-footer">
+                        <span class="price">$14.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'biryani.jpeg' with your image path -->
+                <img src="biryani.jpeg" alt="Vegetable Biryani" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Vegetable Biryani</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Flavorful basmati rice slow-cooked with aromatic spices and seasonal vegetables.</p>
+                    <div class="card-footer">
+                        <span class="price">$11.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="menu-card">
+                <!-- USER: Replace 'lassi.jpeg' with your image path -->
+                <img src="lassi.jpeg" alt="Mango Lassi" class="menu-card-image">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h3>Mango Lassi</h3>
+                        <i class="far fa-heart heart-icon"></i>
+                    </div>
+                    <p>Refreshing traditional Indian mango yogurt drink, chilled and served with a pinch of cardamom.</p>
+                    <div class="card-footer">
+                        <span class="price">$5.00</span>
+                        <button class="add-cart-btn" onclick="window.location.href='order.html'">Add</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===== ABOUT CHEF SECTION ===== -->
+    <section class="about-chef" id="about">
+        <div class="chef-content">
+            <div class="chef-text">
+                <h2>MEET OUR MASTER CHEF</h2>
+                <!-- USER: Update the chef's name and bio description below -->
+                <p>Chef Vikram Singh brings over 20 years of culinary excellence to your table — blending the bold traditions of Indian cuisine with refined modern plating techniques learned across the world's finest kitchens.</p>
+                <button class="learn-more-btn" onclick="window.location.href='story.html'">Our Story</button>
+            </div>
+            <div class="chef-image-container">
+                <!-- USER: Replace 'chef.jpeg' with the actual chef photo path -->
+                <img src="chef.jpeg" alt="Our Master Chef" class="chef-image">
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REVIEWS SECTION ===== -->
+    <section class="reviews">
+        <h2>WHAT OUR GUESTS SAY</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"The Signature Steak was perfectly cooked. Authentic flavor in every bite."</p>
+                <h4>— Rahul S.</h4>
+            </div>
+            <div class="review-card">
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p>"Loved the Zesty Salmon! Great atmosphere and absolutely perfect service."</p>
+                <h4>— Priya M.</h4>
+            </div>
+            <div class="review-card">
+                <div class="rating">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i><i class="far fa-star"></i>
+                </div>
+                <p>"Great food, the wait time was absolutely worth it. Must try the Butter Chicken!"</p>
+                <h4>— Aman D.</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="contact-section">
+        <h2>Visit Us</h2>
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Contact Info</h3>
+                <!-- USER: Update address, phone, and email below -->
+                <p>📍 123 Gourmet Street, Ahmedabad, Gujarat</p>
+                <!-- USER: Replace with your restaurant phone number -->
+                <p>📞 +91 98765 43210</p>
+                <!-- USER: Replace with your restaurant email address -->
+                <p>📧 info@urbanspoon.com</p>
+                <div class="hours">
+                    <h3>Opening Hours</h3>
+                    <!-- USER: Update opening hours if different -->
+                    <p>Mon – Fri: 11:00 AM – 11:00 PM</p>
+                    <p>Sat – Sun: 10:00 AM – 12:00 AM</p>
+                </div>
+            </div>
+            <div class="map-placeholder">
+                <div class="map-box">
+                    <!-- USER: Replace the placeholder below with your actual Google Maps embed iframe.
+                         Go to Google Maps → Search your restaurant → Share → Embed a map → Copy the <iframe> tag and paste it here. -->
+                    <p>[ Google Map Embed Goes Here ]</p>
+                    <!-- Example:
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=YOUR_EMBED_CODE_HERE"
+                        width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                    -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>THE URBAN SPOON</h2>
+            <p>Bringing you the perfect blend of traditional spices and modern culinary techniques.</p>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="order.html">Menu</a>
+            <a href="book.html">Book a Table</a>
+            <a href="story.html">Our Story</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <hr>
+        <!-- USER: Update the year and your name if needed -->
+        <p class="copyright">&copy; 2026 The Urban Spoon. Built with ❤️ by Karan.</p>
+    </footer>
+
+    <!-- Mobile Checkout Button -->
+    <button class="mobile-checkout-btn" onclick="window.location.href='cart.html'">
+        <div class="checkout-content">
+            <i class="fas fa-shopping-cart"></i>
+            <!-- USER: Update item count dynamically with cart JavaScript logic -->
+            <span class="item-count">0 items</span>
+            <span class="checkout-text">CHECKOUT NOW</span>
+        </div>
+    </button>
+
+    <script>
+        // Hamburger menu toggle
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const navLinks = document.getElementById('nav-links');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Heart icon toggle
+        document.querySelectorAll('.heart-icon').forEach(icon => {
+            icon.addEventListener('click', () => {
+                icon.classList.toggle('fas');
+                icon.classList.toggle('far');
+            });
+        });
+    </script>
+</body>
+</html>
